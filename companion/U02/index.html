@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started — Home Session Companion</title>
+<script>try{var t=localStorage.getItem("companion-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.dataset.theme||=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+<style id="course-theme">/* The course's own look for a Home Session Companion page. Replaces the plugin's style sheet.
+   Idea: the page is an array. Sessions and parts are numbered cells that fill in as you finish them.
+   Colours: the teacher's two palettes.
+     light  #E4EEEA #A9CDB8 #3E8E7E #123B36   https://colorhunt.co/palette/e4eeeaa9cdb83e8e7e123b36
+     dark   #0B132B #1C2541 #3A506B #5BC0BE   https://colorhunt.co/palette/0b132b1c25413a506b5bc0be
+   --c: strong fills and links, --on: text on --c, --tint: question headers, --edge: accents that are not text.
+   Shades outside the palettes (white cards, panels, muted text, right and wrong) are there for legibility. */
+:root{color-scheme:light;
+--bg:#E4EEEA;--card:#ffffff;--inset:#eff6f2;--ink:#123B36;--muted:#3f625b;--line:#A9CDB8;--field:#ffffff;
+--c:#123B36;--on:#E4EEEA;--tint:#A9CDB8;--edge:#3E8E7E;
+--good:#0f5c38;--good-bg:#d3efdd;--bad:#97291b;--bad-bg:#fbe4de;--shadow:0 2px 0 #A9CDB8,0 12px 28px rgba(18,59,54,.10)}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#0B132B;--card:#1C2541;--inset:#2a3858;--ink:#f0f6fa;--muted:#bccbdb;--line:#5a7391;--field:#131c38;
+--c:#5BC0BE;--on:#0B132B;--tint:#3A506B;--edge:#5BC0BE;
+--good:#9af0c0;--good-bg:#1d4a4a;--bad:#ffbcae;--bad-bg:#5a2f40;--shadow:0 0 0 1px #3A506B}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:124px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.65 "Segoe UI Variable Text","Segoe UI","Avenir Next",system-ui,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+a{color:var(--c);font-weight:600;text-underline-offset:3px}
+button,input,textarea{font:inherit}
+button{color:var(--ink);min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+button:hover{border-color:var(--edge)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--edge);outline-offset:3px}
+code{font:600 .92em ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--inset);border-radius:6px;padding:.1em .38em}
+
+/* top bar and opening */
+.top{background:var(--card);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.course{margin:0;font-weight:600;font-size:15px;color:var(--muted)}
+.tools,.langs{display:flex;gap:10px;align-items:center;flex:none}.tools button{white-space:nowrap}
+#theme::before{content:"◐";margin-right:8px}
+.hero{display:grid;grid-template-columns:1fr 270px;gap:28px;align-items:end;padding:34px 0 26px}
+h1{font:800 clamp(38px,6vw,58px)/1.02 "Segoe UI Variable Display","Segoe UI","Avenir Next",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 12px}
+.intro{color:var(--muted);margin:0;max-width:54ch}
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px}
+.bars i{flex:1;border-radius:7px 7px 0 0;background:var(--edge);transition:height .45s ease,background-color .3s}
+.bars i.key{background:var(--ink)}
+
+/* sessions: the cells of an array */
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 30px;background:var(--bg);padding:10px 0}
+.tab{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;font-size:0;line-height:1.25;
+padding:10px 14px;min-height:68px;border-radius:0;border:2px solid var(--line);margin-left:-2px;background:var(--card)}
+.tab:first-child{border-radius:16px 0 0 16px;margin-left:0}.tab:last-child{border-radius:0 16px 16px 0}
+.tab::before{content:attr(data-n);font-size:26px;font-weight:800;color:var(--c)}
+.tab small{font-size:14px;font-weight:600;color:var(--ink)}
+.tab:hover,.tab:focus-visible{z-index:1}
+.tab[aria-current=true]{background:var(--c);border-color:var(--c);z-index:2}
+.tab[aria-current=true]::before,.tab[aria-current=true] small{color:var(--on)}
+.session>header{margin:0 0 20px}
+.eyebrow{margin:0;color:var(--c);font-weight:700;font-size:15.5px}
+h2{font:800 34px/1.12 "Segoe UI Variable Display","Segoe UI","Avenir Next",system-ui,sans-serif;letter-spacing:-.015em;margin:4px 0 14px}
+.progress{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:15px}
+.progress a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-14px;border:2px solid var(--c);
+background:var(--card);color:var(--c);font-weight:800;text-decoration:none}
+.progress a:first-child{border-radius:11px 0 0 11px}.progress a.last{border-radius:0 11px 11px 0;margin-right:4px}
+.progress a.done{background:var(--c);color:var(--on)}
+
+/* one part: one guiding question */
+.part{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:0 0 30px;overflow:hidden}
+.part>h3{margin:0;padding:22px 26px;background:var(--tint);font-size:20px;line-height:1.42;font-weight:650;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.cell{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:var(--c);color:var(--on);font-size:21px;font-weight:800}
+.part>section,.part>figure{margin:0;padding:24px 26px 6px}
+.kind{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:15px;color:var(--muted)}
+.kind b{background:var(--c);color:var(--on);border-radius:8px;padding:2px 11px;font-weight:700}
+.text h4,.prompt h4,.video h4{margin:0 0 10px;font-size:22px;line-height:1.3}
+.text p,.text ul,.text ol{margin:0 0 14px;max-width:70ch}
+.text ul,.text ol{padding-left:24px}.text li{margin:0 0 7px}.text li::marker{color:var(--edge);font-weight:700}
+.meta,.video figcaption{display:none}
+.player{position:relative;aspect-ratio:16/9;background:#0d1220;border-radius:14px;overflow:hidden}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+:root[data-theme=dark] .player video{filter:brightness(.86)}
+.player .offline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#fff}
+.question{background:var(--inset);border-radius:14px;padding:18px 20px;margin:16px 0}
+.question .q{margin:0 0 12px;font-weight:650}
+.choices{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.choices label{display:flex;gap:10px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.choices label:hover{border-color:var(--c)}.choices label:has(input:checked){border-color:var(--edge);background:var(--tint)}
+input[type=radio]{accent-color:var(--c)}
+.question input[type=number]{padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);margin:0 10px 10px 0;width:11em}
+.check,.copy,.next{background:var(--c);border-color:var(--c);color:var(--on)}
+.result{margin:0}.result:not(:empty){margin-top:12px}
+.result.good,.result.bad{border-radius:12px;padding:12px 16px;font-weight:600}
+.result.good{color:var(--good);background:var(--good-bg)}.result.bad{color:var(--bad);background:var(--bad-bg)}
+
+/* prompts: a short preview that opens */
+.prompt .lead{margin:0 0 12px;max-width:70ch}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16.5px;line-height:1.6;background:var(--inset);border-left:5px solid var(--edge);
+border-radius:0 14px 14px 0;padding:16px 20px;margin:0 0 14px}
+.prompt.short pre{max-height:8.4em;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.prompt .row2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+
+.more{margin:12px 26px 0;padding:14px 0;border-top:2px solid var(--line);font-size:16px}.more ul{margin:4px 0 0;padding-left:22px;color:var(--muted)}
+.finish{padding:12px 26px 22px}
+.finish button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.feedback{background:var(--inset);padding:14px 26px 16px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-size:15.5px}
+.feedback .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.feedback .row>span{margin-right:6px}
+.feedback [aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
+.star{padding:0;width:44px;font-size:20px;background:transparent;border-color:transparent;color:var(--muted)}
+.feedback details{flex:1 1 100%}summary{cursor:pointer;font-weight:600;padding:10px 0;width:max-content;max-width:100%}
+.comment{display:flex;flex-direction:column;gap:6px;color:var(--muted);margin-bottom:10px}
+.comment textarea{color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.sent{margin:0;color:var(--muted)}.sent:empty{display:none}
+.steps{display:flex;justify-content:space-between;gap:12px;margin:8px 0 40px}
+footer{color:var(--muted);font-size:15px;padding-top:12px!important;padding-bottom:34px!important}
+
+@media (max-width:760px){
+body{font-size:17px}.hero{grid-template-columns:1fr;padding:24px 0 18px}.bars{height:64px}
+.tab{display:flex;justify-content:center;min-height:54px;padding:6px}.tab small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tab{position:relative}h2{font-size:28px}
+.part>h3{padding:18px;font-size:18.5px;gap:12px}.part>section,.part>figure{padding:20px 18px 4px}.more{margin:12px 18px 0}.finish,.feedback{padding-left:18px;padding-right:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.tabs,.feedback,.finish,.bars,.tools,.steps{display:none!important}.prompt.short pre{max-height:none;mask:none;-webkit-mask:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="course">Introduction to Data Structures and Algorithms · Unit 2</p>
+    <div class="tools"><button type="button" id="theme" aria-label="Switch light or dark">Dark</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Getting started</h1>
+  <p class="intro">Your home study, session by session. Each part teaches one guiding question: watch,
+  read, or ask an AI assistant — then check yourself.</p>
+  <nav class="tabs" aria-label="Sessions"><button type="button" class="tab" data-target="U02-S01">Session 1<small>Pseudocode and insertion sort</small></button><button type="button" class="tab" data-target="U02-S02">Session 2<small>Correctness by loop invariant</small></button><button type="button" class="tab" data-target="U02-S03">Session 3<small>Running-time analysis in the RAM model</small></button><button type="button" class="tab" data-target="U02-S04">Session 4<small>Divide-and-conquer and merge sort</small></button></nav>
+  <section class="session" id="U02-S01" data-number="1" hidden><header><p class="eyebrow">Session 1 of 4 · about 27 of 25 minutes</p><h2>Pseudocode and insertion sort</h2></header><article class="part" id="U02-S01-G1"><h3>Reading the INSERTION-SORT pseudocode, what do the conventions — &#x27;=&#x27; for assignment, the slice A[1:i-1], and indentation for block structure — actually mean, and what must you supply yourself because pseudocode deliberately leaves it out?</h3><section class="text"><h4>Three conventions that carry the meaning</h4><p>Pseudocode is written for people, not for a compiler. Three conventions matter most:</p>
+<ul><li><strong><code>=</code> is an action.</strong> <code>j = i - 1</code> means &quot;compute <code>i - 1</code> and store it in <code>j</code>&quot;. It does not claim that two things are equal.</li><li><strong><code>A[1:i-1]</code> includes both ends.</strong> It is the <code>i - 1</code> elements from <code>A[1]</code> to <code>A[i-1]</code>. When <code>i = 4</code> it is <code>A[1], A[2], A[3]</code>. Python would leave the last one out.</li><li><strong>Indentation shows what is inside what.</strong> Lines indented under a loop repeat with it. The first line that is not indented runs once, after the loop ends.</li></ul>
+<p><strong>What you supply yourself:</strong> types and declarations, error handling, and the index shift if your language counts from 0. Pseudocode leaves these out so that the idea stays visible.</p><p class="meta">3 min</p></section><section class="prompt"><p class="lead">Ask an AI assistant to teach you — Claude, ChatGPT or Gemini: copy this prompt and paste it there:</p><pre>I am a student in &quot;Introduction to Data Structures and Algorithms&quot;, in the unit &quot;Getting started&quot;. I can program a little, and I am learning to read pseudocode.
+
+The question I am working on: Reading the INSERTION-SORT pseudocode, what do the conventions (&#x27;=&#x27; for assignment, the slice A[1:i-1], and indentation for block structure) actually mean, and what must I supply myself because pseudocode deliberately leaves it out?
+
+Please write pseudocode for insertion sort, in your own words, and explain it to me. Use exactly this version:
+- The procedure gets an array A and its length n. Positions are numbered from 1.
+- An outer for loop runs i from 2 to n.
+- Each pass saves A[i] in a variable called key and sets j to i - 1.
+- An inner while loop runs as long as j &gt; 0 and A[j] &gt; key. It copies A[j] into A[j + 1] and then decreases j by 1.
+- After the inner loop, key is stored in A[j + 1].
+- Elements are never swapped.
+
+Then:
+1. Number the lines, and explain each line in one short sentence.
+2. Point to one place where &#x27;=&#x27; stores a value, and one place where indentation decides what is repeated.
+3. Ask me two short questions, one at a time: what A[1:i-1] contains when i = 4, and which line would change if indentation were lost. Wait for my answer, and give me a hint before you correct me.
+
+Keep it short.</pre><button type="button" class="copy">Copy the prompt</button><span class="meta">5 min</span></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, the INSERTION-SORT procedure, p. 19</li><li>CLRS §2.1, Pseudocode conventions, pp. 21–24 (subarrays: p. 23)</li></ul></div><div class="feedback" data-goal="U02-S01-G1" data-session="U02-S01" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S01-G2"><h3>Why is insertion sort called an incremental method — how does each pass of the outer for loop take one more element and grow an already-sorted prefix, the way you sort a hand of cards?</h3><figure class="video" data-lang="en"><figcaption><b>Insertion sort: growing a sorted prefix</b><span>7 min · EN</span></figcaption><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/IHR_CSGHFA8" title="Insertion sort: growing a sorted prefix" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="question" data-kind="mc" data-explain="Positions are numbered from 1 here. The pass with i = 2 inserts 4, giving 4, 7. The pass with i = 3 inserts 6 between them, giving 4, 6, 7. The elements 2 and 5 have not been looked at yet, so they stay where they were."><p class="q">Insertion sort starts on ⟨7, 4, 6, 2, 5⟩. What does the array hold right after the pass with i = 3?</p><div class="choices"><label><input type="radio" name="U02-S01-G2-1-q1" value="0"> <b>A</b> ⟨4, 7, 6, 2, 5⟩</label><label><input type="radio" name="U02-S01-G2-1-q1" value="1" data-correct> <b>B</b> ⟨4, 6, 7, 2, 5⟩</label><label><input type="radio" name="U02-S01-G2-1-q1" value="2"> <b>C</b> ⟨2, 4, 6, 7, 5⟩</label><label><input type="radio" name="U02-S01-G2-1-q1" value="3"> <b>D</b> ⟨2, 4, 5, 6, 7⟩</label></div><button type="button" class="check">Check</button><p class="result" aria-live="polite"></p></div><div class="question" data-kind="mc" data-explain="The prefix is sorted, but it contains only the elements seen so far. When 2 is inserted next, all three move one place to the right. Nothing is sorted again: each pass only adds one element."><p class="q">After that pass the prefix is ⟨4, 6, 7⟩. Which statement is true?</p><div class="choices"><label><input type="radio" name="U02-S01-G2-1-q2" value="0"> <b>A</b> 4, 6 and 7 are now in their final positions.</label><label><input type="radio" name="U02-S01-G2-1-q2" value="1"> <b>B</b> 4, 6 and 7 are the three smallest elements of the array.</label><label><input type="radio" name="U02-S01-G2-1-q2" value="2" data-correct> <b>C</b> 4, 6 and 7 are sorted among themselves, but a later pass may still move them.</label><label><input type="radio" name="U02-S01-G2-1-q2" value="3"> <b>D</b> The next pass must sort 4, 6 and 7 again before it inserts a new element.</label></div><button type="button" class="check">Check</button><p class="result" aria-live="polite"></p></div></figure><div class="more"><b>Read more</b><ul><li>CLRS §2.1, sorting a hand of cards, p. 18</li><li>CLRS §2.3, the incremental method, p. 34</li></ul></div><div class="feedback" data-goal="U02-S01-G2" data-session="U02-S01" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S01-G3"><h3>Trace INSERTION-SORT on the array &lt;5, 2, 4, 6, 1, 3&gt;: what does A hold after each iteration of the outer loop, and which elements get shifted on each pass?</h3><section class="prompt"><p class="lead">Ask an AI assistant to teach you — Claude, ChatGPT or Gemini: copy this prompt and paste it there:</p><pre>I am a student in &quot;Introduction to Data Structures and Algorithms&quot;, in the unit &quot;Getting started&quot;. I have just learned how insertion sort works, and I want to practise tracing it by hand.
+
+The question I am working on: Trace INSERTION-SORT on the array &lt;5, 2, 4, 6, 1, 3&gt;. What does A hold after each iteration of the outer loop, and which elements get shifted on each pass?
+
+Use this version of the algorithm: positions are numbered from 1. The outer loop runs i from 2 to n. In each pass the value A[i] is saved in a variable called key. Then, going from position i-1 to the left, every element larger than key is copied one position to the right. The pass stops at the first element that is not larger than key, or at the start of the array, and key is written into the free position. Elements are never swapped.
+
+Please be my checker, not my solver:
+1. Ask me for one pass at a time, starting with i = 2. For each pass I will give you the whole array and the list of elements that were shifted.
+2. Work out the pass yourself before you answer me. If I am right, say so in one line and go on.
+3. If I am wrong, do not show me the correct array. Tell me which step to look at again, and let me retry.
+4. After the last pass, ask me which pass shifted nothing, and why.
+
+Keep your messages short. Start now with i = 2.</pre><button type="button" class="copy">Copy the prompt</button><span class="meta">6 min</span></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, Figure 2.2, p. 20 (the same array: look only after your own trace)</li></ul></div><div class="feedback" data-goal="U02-S01-G3" data-session="U02-S01" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S01-G4"><h3>In the inner while loop (lines 5-7), why does the key sit aside while larger elements are copied one step to the right, instead of being swapped down pair by pair — and what is true of A[1:i] the moment the key is dropped in?</h3><section class="text"><h4>Shift, then drop the key in once</h4><p>Suppose the sorted prefix is ⟨2, 5, 8⟩ and the next element is 4. The pass first saves 4 in <code>key</code>, so its place in the array may be overwritten. Follow the four positions:</p>
+<ul><li>start: 2, 5, 8, 4 (<code>key</code> = 4)</li><li>8 is larger than 4, so copy it right: 2, 5, 8, 8</li><li>5 is larger than 4, so copy it right: 2, 5, 5, 8</li><li>2 is not larger than 4, so stop, and write <code>key</code>: 2, 4, 5, 8</li></ul>
+<p>In the middle of the pass a value appears twice and 4 is not in the array at all. Nothing is lost, because <code>key</code> still holds it. (The video&#x27;s animation slides the key along, which can look like swapping. The algorithm does not swap.)</p>
+<p><strong>Why not swap?</strong> Swapping 4 with 8 and then with 5 gives the same result. But each swap writes 4 into a place it leaves at the next step. A swap takes three assignments; a shift copies one element. Holding the key aside means it is written once, at the end.</p>
+<p><strong>When the key is dropped in,</strong> everything to its left is at most <code>key</code>, and everything shifted to its right is larger. Both groups kept their order. So <code>A[1:i]</code> now holds the same elements that were in positions 1 to <code>i</code> at the start, in sorted order.</p>
+<p><strong>A common slip:</strong> this is true only after the key is dropped in. During the while loop, <code>A[1:i]</code> may hold a duplicate and be missing the key.</p><p class="meta">4 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, INSERTION-SORT, lines 2–8, p. 19</li></ul></div><div class="feedback" data-goal="U02-S01-G4" data-session="U02-S01" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><nav class="steps"><span></span><button type="button" class="go next" data-target="U02-S02">Next: session 2 →</button></nav></section><section class="session" id="U02-S02" data-number="2" hidden><header><p class="eyebrow">Session 2 of 4 · about 23 of 25 minutes</p><h2>Correctness by loop invariant</h2></header><article class="part" id="U02-S02-G1"><h3>What is the loop invariant for INSERTION-SORT&#x27;s outer for loop, and why must it say &#x27;A[1:i-1] holds the elements originally there, now in sorted order&#x27; rather than simply &#x27;A[1:i-1] is sorted&#x27;?</h3><section class="text"><h4>What the invariant says, and why every word counts</h4><p>A <strong>loop invariant</strong> is a statement that is true every time the loop is about to start an iteration. For the outer loop of INSERTION-SORT it is:</p>
+<p><strong>At the start of each iteration, <code>A[1:i-1]</code> holds the elements that were originally in <code>A[1:i-1]</code>, now in sorted order.</strong></p>
+<p>Check it on ⟨5, 2, 4, 6, 1, 3⟩. When the iteration with <code>i = 5</code> is about to start, the array is ⟨2, 4, 5, 6, 1, 3⟩. The prefix <code>A[1:4]</code> is 2, 4, 5, 6: the original first four elements, sorted. The invariant says nothing about 1 and 3.</p>
+<p><strong>Why not simply &quot;<code>A[1:i-1]</code> is sorted&quot;?</strong> Imagine a broken procedure that writes 1 into every position. At every step its prefix ⟨1, 1, 1, …⟩ is sorted, so it satisfies the short version perfectly. Yet it has destroyed the input.</p>
+<p>Sorting makes two promises: the output is <strong>in order</strong>, and it is <strong>a rearrangement of the input</strong>. An invariant that mentions only order can prove only the first. The words &quot;the elements originally there&quot; carry the second.</p>
+<p><strong>The habit to build:</strong> when you choose an invariant, ask what you want to know when the loop ends. If the invariant leaves part of that out, no proof built on it can recover it.</p><p class="meta">4 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, Loop invariants and the correctness of insertion sort, pp. 19–20</li></ul></div><div class="feedback" data-goal="U02-S02-G1" data-session="U02-S02" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S02-G2"><h3>In the maintenance step, why are you allowed to assume the invariant holds before an iteration and only show it still holds before the next one — and why is that different from re-checking that A[1:i-1] is sorted from scratch each pass?</h3><section class="text"><h4>Maintenance is an if–then</h4><p>Maintenance does not claim that the invariant is true. It claims something conditional: <strong>if</strong> it is true before an iteration, <strong>then</strong> it is true before the next one. To prove an if–then, you may assume the &quot;if&quot; part. That is not cheating: initialization separately shows that the invariant holds before the first iteration, and maintenance carries it from each iteration to the next.</p>
+<p><strong>The argument for insertion sort.</strong> Take any <code>i</code> from 2 to <code>n</code>.</p>
+<ul><li><strong>Assume:</strong> <code>A[1:i-1]</code> holds its original elements, sorted.</li><li><strong>Follow one pass:</strong> the elements larger than <code>key</code> each move one place right, keeping their order. <code>key</code> goes into the gap, with nothing larger on its left and only larger elements on its right.</li><li><strong>Conclude:</strong> <code>A[1:i]</code> holds its original elements, sorted. Then <code>i</code> increases by 1, and this is exactly the invariant for the next iteration.</li></ul>
+<p><strong>How is this different from re-checking?</strong> Re-checking looks at a particular array and tests whether its prefix is sorted. That tells you about one run. Maintenance never looks at actual numbers: it uses the assumption and what one pass does, so it covers every array and every <code>i</code> at once.</p>
+<p><strong>Warning sign:</strong> if your maintenance step never uses the assumption, you are probably re-checking.</p><p class="meta">4 min</p></section><section class="prompt"><p class="lead">Ask an AI assistant to teach you — Claude, ChatGPT or Gemini: copy this prompt and paste it there:</p><pre>I am a student in &quot;Introduction to Data Structures and Algorithms&quot;, in the unit &quot;Getting started&quot;. I know mathematical induction. I have just read a short explanation of the maintenance step in a loop-invariant proof, and I want to check that I can do it myself.
+
+The question I am working on: In the maintenance step, why am I allowed to assume the invariant holds before an iteration and only show it still holds before the next one, and why is that different from re-checking that A[1:i-1] is sorted from scratch each pass?
+
+The algorithm is insertion sort, with positions numbered from 1. The outer loop runs i from 2 to n. Each pass saves A[i] in key, copies every larger element of A[1:i-1] one position to the right, and writes key into the gap. The invariant is: at the start of each iteration, A[1:i-1] holds the elements originally in A[1:i-1], in sorted order.
+
+Please do the following:
+1. Ask me to write the maintenance argument in three or four sentences, for a general i.
+2. Check it for these problems: I only tested an example; I never used the assumption; I assumed what I had to prove, for A[1:i]; I forgot that the elements must be the original ones; I forgot that i increases at the end.
+3. Point out one problem at a time with a question or a hint, and let me fix it. Do not write the argument for me.
+4. When it is sound, ask me to say in one sentence why assuming the invariant was not circular.
+
+Keep it to a few short messages. Start by asking me for my argument.</pre><button type="button" class="copy">Copy the prompt</button><span class="meta">6 min</span></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, the three things to show about a loop invariant, p. 20</li><li>CLRS §2.1, maintenance for insertion sort, p. 21</li></ul></div><div class="feedback" data-goal="U02-S02-G2" data-session="U02-S02" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S02-G3"><h3>Why is termination the step that actually earns the conclusion — how does substituting i = n+1 into the invariant tell you the whole array A[1:n] is sorted, and what would be left unproven if you stopped after maintenance?</h3><section class="text"><h4>Termination turns the invariant into the result</h4><p>After initialization and maintenance you know that the invariant is true every time the loop is about to start an iteration. That is a statement about a <strong>prefix</strong>, <code>A[1:i-1]</code>. You wanted a statement about the <strong>whole array</strong>. Termination closes the gap, in two steps.</p>
+<p><strong>1. The loop ends, and you know where.</strong> <code>i</code> starts at 2 and grows by 1 each time, so it must pass <code>n</code>. The loop stops the first time <code>i</code> is larger than <code>n</code>, which is when <code>i = n + 1</code>.</p>
+<p><strong>2. Substitute that value.</strong> The invariant speaks of <code>A[1:i-1]</code>. With <code>i = n + 1</code>, the end of the prefix is <code>(n + 1) - 1 = n</code>. So it now reads: <code>A[1:n]</code> holds the elements originally in <code>A[1:n]</code>, in sorted order. That is exactly what sorting means.</p>
+<p>For <code>n = 6</code>, the loop ends with <code>i = 7</code>, and the invariant is about <code>A[1:6]</code>, the whole array.</p>
+<p><strong>If you stopped after maintenance,</strong> two things would be unproven: that the loop ever ends, and that the sorted prefix is the entire array when it does. You would have shown that every step is fine, without saying where the steps lead.</p>
+<p><strong>The common mistake</strong> is to substitute <code>i = n</code>. That describes the start of the last iteration, when only <code>A[1:n-1]</code> is known to be sorted and the last element is still waiting.</p><p class="meta">4 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, termination for insertion sort, p. 21</li></ul></div><div class="feedback" data-goal="U02-S02-G3" data-session="U02-S02" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S02-G4"><h3>Why does a loop-invariant argument resemble mathematical induction, and what plays the role of the base case and of the inductive step?</h3><section class="text"><h4>Induction that stops</h4><p>Let <code>P(i)</code> be the statement &quot;the invariant holds when the loop counter equals <code>i</code>&quot;. A loop-invariant proof is then an induction you already know:</p>
+<ul><li><strong>Base case = initialization.</strong> Show <code>P(2)</code>: before the first iteration, <code>A[1:1]</code> is one original element, and one element is always sorted.</li><li><strong>Inductive hypothesis = the assumption in maintenance.</strong> Assume <code>P(i)</code>.</li><li><strong>Inductive step = maintenance.</strong> Show that one pass of the loop turns <code>P(i)</code> into <code>P(i+1)</code>.</li></ul>
+<p>For an array of 4 elements the chain is <code>P(2)</code>, <code>P(3)</code>, <code>P(4)</code>, <code>P(5)</code>. Each link is one pass through the loop.</p>
+<p><strong>One real difference.</strong> Ordinary induction usually goes on forever and proves a statement for every number. Here the chain stops when the loop stops, and the last link is the one you want: <code>P(n+1)</code> says that the whole array is sorted. Using that last link is the <strong>termination</strong> part, which has no counterpart in an ordinary induction.</p>
+<p><strong>So do not finish at the inductive step,</strong> as you would in Discrete Mathematics. In a loop-invariant proof, the conclusion still has to be drawn.</p><p class="meta">3 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.1, loop invariants and mathematical induction, p. 20</li></ul></div><div class="feedback" data-goal="U02-S02-G4" data-session="U02-S02" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><nav class="steps"><button type="button" class="go" data-target="U02-S01">← Session 1</button><button type="button" class="go next" data-target="U02-S03">Next: session 3 →</button></nav></section><section class="session" id="U02-S03" data-number="3" hidden><header><p class="eyebrow">Session 3 of 4 · about 23 of 25 minutes</p><h2>Running-time analysis in the RAM model</h2></header><article class="part" id="U02-S03-G1"><h3>What does the RAM model assume about the cost of basic operations, and why does that assumption let us talk about an algorithm&#x27;s running time without naming a particular computer?</h3><section class="text"><h4>A simple model of a computer</h4><p>The <strong>RAM</strong> (random-access machine) model makes two assumptions:</p>
+<ul><li>Instructions run one after another, never at the same time.</li><li>Each basic instruction takes a <strong>constant</strong> amount of time, whatever the input size. Basic means arithmetic, copying or reading a value (including <code>A[i]</code>), and control, such as a branch or a call.</li></ul>
+<p>&quot;Sort this array&quot; is not basic: no real computer does it in one step.</p>
+<p><strong>Why this frees us from a particular computer.</strong> Take the line that copies <code>A[j]</code> into <code>A[j+1]</code>. On one computer it may cost 5 units of time, on another 1. In both, the cost does not grow with <code>n</code>. So we call it a constant <code>c</code> and count <strong>how many times</strong> the line runs. That count depends on the algorithm and the input, not on the machine. A faster computer changes the constants, not the counts.</p>
+<p><strong>The price:</strong> the model ignores real effects such as memory caches. It still predicts real performance well.</p>
+<p><strong>Do not confuse</strong> calling a procedure, which is constant, with running it, which may not be.</p><p class="meta">3 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.2, the RAM model, pp. 26–27</li></ul></div><div class="feedback" data-goal="U02-S03-G1" data-session="U02-S03" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S03-G2"><h3>How do you build INSERTION-SORT&#x27;s running time as a sum over its lines (cost c_k times how many times the line runs), and why does the inner-loop count t_j depend on the particular input rather than being fixed?</h3><section class="text"><h4>Cost times count, added over the lines</h4><p>Say that line <code>k</code> costs <code>c_k</code> each time it runs. Its contribution is <code>c_k</code> times the number of times it runs, and the running time <code>T(n)</code> is the sum over all lines. For insertion sort, the counts are:</p>
+<ul><li>The test of the outer for loop: <code>n</code> times, once more than its body.</li><li>Saving the key, setting <code>j</code>, and storing the key at the end: <code>n - 1</code> times each, once per pass.</li><li>The test of the inner while loop: <code>t_i</code> times in pass <code>i</code>, added up over <code>i = 2, …, n</code>.</li><li>The two lines inside the while loop: <code>t_i - 1</code> times in pass <code>i</code>, because the last test fails and the body does not run.</li></ul>
+<p>Here <code>t_i</code> is the number of times the while test runs in the pass with counter <code>i</code>. (The question above calls it <code>t_j</code>.)</p>
+<p><strong>Why is <code>t_i</code> not fixed?</strong> It depends on how many elements of the prefix are larger than the key. With prefix ⟨2, 5, 8⟩:</p>
+<ul><li>key 9: the first test fails, so <code>t_i = 1</code></li><li>key 4: 8 and 5 are larger, 2 stops the loop, so <code>t_i = 3</code></li><li>key 1: all three are larger, then <code>j</code> reaches 0, so <code>t_i = 4</code></li></ul>
+<p><strong>Do not hunt for an exact time.</strong> The constants stay unknown. The useful discovery is that only the lines of the while loop have counts that depend on the input.</p><p class="meta">4 min</p></section><section class="prompt"><p class="lead">Ask an AI assistant to teach you — Claude, ChatGPT or Gemini: copy this prompt and paste it there:</p><pre>I am a student in &quot;Introduction to Data Structures and Algorithms&quot;, in the unit &quot;Getting started&quot;. I have just seen how the running time of insertion sort is written as a sum over its lines: the cost of a line times the number of times it runs. I want to practise this on a smaller procedure.
+
+The question I am working on: How do you build an algorithm&#x27;s running time as a sum over its lines, and why can the count of some lines depend on the particular input rather than being fixed?
+
+The procedure finds the largest element of an array A with positions 1 to n:
+line 1: max = A[1]
+line 2: for i = 2 to n
+line 3:     if A[i] &gt; max
+line 4:         max = A[i]
+line 5: return max
+
+Line k costs a constant c_k each time it runs. The test in the header of a for loop runs one time more than the body.
+
+Please guide me, without giving me the answers:
+1. Ask me how many times each line runs, one line at a time. Correct me with a hint, not with the number.
+2. When I reach the line whose count depends on the input, ask me for one input that makes the count as small as possible and one that makes it as large as possible.
+3. Ask me to write T(n) as a sum, using a letter m for that count.
+4. If I start guessing real times in seconds, or values for the constants, remind me that the constants stay as letters.
+5. Finish by asking me which count in insertion sort plays the role of m here.
+
+Keep your messages short. Start with line 1.</pre><button type="button" class="copy">Copy the prompt</button><span class="meta">6 min</span></section><div class="more"><b>Read more</b><ul><li>CLRS §2.2, Analysis of insertion sort, pp. 29–30 (the cost table: p. 30)</li></ul></div><div class="feedback" data-goal="U02-S03-G2" data-session="U02-S03" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S03-G3"><h3>Why is insertion sort&#x27;s best case Θ(n) and its worst case Θ(n²) — which input produces each, and why can one and the same algorithm have two different orders of growth?</h3><figure class="video" data-lang="en"><figcaption><b>One algorithm, two orders of growth</b><span>5 min · EN</span></figcaption><div class="player"><video src="media/best-and-worst-case.mp4" controls preload="none" playsinline></video></div><div class="question" data-kind="num" data-explain="The passes copy 1, 2, 3, 4 and 5 elements, because every key is smaller than everything before it. 1 + 2 + 3 + 4 + 5 = 15, which is n(n - 1)/2 for n = 6."><p class="q">Insertion sort runs on ⟨6, 5, 4, 3, 2, 1⟩. In total, how many times is an element copied one place to the right?</p><input type="number" step="any" inputmode="decimal" aria-label="Your answer" data-answer="15" data-tolerance="0"><button type="button" class="check">Check</button><p class="result" aria-live="polite"></p></div><div class="question" data-kind="mc" data-explain="Best case means the easiest input among all inputs of the same size. In a sorted array every inner-loop test fails at once, however large n is. A small array or a fast computer says nothing about the case, and reverse order is the worst case."><p class="q">Which of these is a best case for insertion sort?</p><div class="choices"><label><input type="radio" name="U02-S03-G3-1-q2" value="0"> <b>A</b> Any array with very few elements</label><label><input type="radio" name="U02-S03-G3-1-q2" value="1" data-correct> <b>B</b> An array of a million elements that is already sorted</label><label><input type="radio" name="U02-S03-G3-1-q2" value="2"> <b>C</b> An array in random order, on a very fast computer</label><label><input type="radio" name="U02-S03-G3-1-q2" value="3"> <b>D</b> An array in reverse order, because every element moves in the same simple way</label></div><button type="button" class="check">Check</button><p class="result" aria-live="polite"></p></div></figure><div class="more"><b>Read more</b><ul><li>CLRS §2.2, best case and worst case of insertion sort, pp. 30–31</li></ul></div><div class="feedback" data-goal="U02-S03-G3" data-session="U02-S03" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S03-G4"><h3>Why do we drop constant factors and lower-order terms and just say &#x27;Θ(n²)&#x27;, and why does that describe how the running time grows rather than claiming T(n) equals n²?</h3><section class="text"><h4>Θ(n²) describes growth, not a value</h4><p>Suppose an algorithm takes <code>T(n) = 3n² + 50n + 20</code> steps.</p>
+<ul><li>For <code>n = 10</code>: 300 + 500 + 20 = 820. The middle term is the largest.</li><li>For <code>n = 1000</code>: 3,000,000 + 50,000 + 20 = 3,050,020. The first term is about 98% of the total.</li></ul>
+<p>As <code>n</code> grows, the <strong>lower-order terms</strong> stop mattering, so we drop them. We also drop the <strong>constant factor</strong> 3: it depends on the machine and on details of the code, and it does not change the way the time grows. What is left is n², and we write <code>T(n) = Θ(n²)</code>.</p>
+<p><strong>This does not say that <code>T(n)</code> equals n².</strong> For <code>n = 1000</code>, n² is 1,000,000, while <code>T(n)</code> is more than three times that. It says that for large <code>n</code>, <code>T(n)</code> is roughly <strong>proportional</strong> to n². So you can predict: double a large <code>n</code>, and the time becomes about four times as long.</p>
+<p><strong>What is lost:</strong> for small inputs the dropped parts can decide which algorithm is faster. Order of growth speaks about large inputs.</p>
+<p>&quot;Roughly proportional&quot; is our informal meaning for now; Θ is defined precisely next week, in Unit 3.</p><p class="meta">3 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.2, Order of growth, pp. 32–33</li></ul></div><div class="feedback" data-goal="U02-S03-G4" data-session="U02-S03" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><nav class="steps"><button type="button" class="go" data-target="U02-S02">← Session 2</button><button type="button" class="go next" data-target="U02-S04">Next: session 4 →</button></nav></section><section class="session" id="U02-S04" data-number="4" hidden><header><p class="eyebrow">Session 4 of 4 · about 27 of 25 minutes</p><h2>Divide-and-conquer and merge sort</h2></header><article class="part" id="U02-S04-G1"><h3>How does merge sort apply divide-and-conquer — what are its divide, conquer, and combine steps, what is true of A[p:r] when a MERGE-SORT(A, p, r) call returns, and why is q = ⌊(p+r)/2⌋ all the divide step has to do?</h3><section class="text"><h4>Split, trust the calls, merge</h4><p>Insertion sort adds one element at a time. Merge sort uses <strong>divide-and-conquer</strong>: it solves smaller copies of the same problem and combines their solutions. To sort <code>A[p:r]</code>:</p>
+<ul><li><strong>Divide:</strong> compute the midpoint <code>q</code>. This gives two parts, <code>A[p:q]</code> and <code>A[q+1:r]</code>.</li><li><strong>Conquer:</strong> call MERGE-SORT on each part.</li><li><strong>Combine:</strong> call MERGE to join the two sorted parts into one.</li></ul>
+<p>If <code>p ≥ r</code> there is at most one element. It is already sorted, so the call returns at once. This is the base case.</p>
+<p><strong>What is true when a call returns?</strong> When <code>MERGE-SORT(A, p, r)</code> returns, <code>A[p:r]</code> holds the elements it held before the call, in sorted order. Nothing outside <code>A[p:r]</code> has changed. Read the recursive calls through this promise: you need not follow them down. After the two calls, both halves are sorted, and that is exactly what MERGE needs.</p>
+<p><strong>Why is the midpoint enough?</strong> Dividing only has to decide where to cut. It does not compare or move any element. The average of <code>p</code> and <code>r</code>, rounded down, is the middle. For <code>p = 4</code> and <code>r = 8</code>: <code>q = ⌊12/2⌋ = 6</code>, giving <code>A[4:6]</code> and <code>A[7:8]</code>, of 3 and 2 elements. Odd lengths need no special case: the parts simply differ by one.</p>
+<p><strong>The slip to avoid:</strong> thinking that the divide step sorts something. All the ordering work happens in MERGE.</p><p class="meta">4 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.3.1, The divide-and-conquer method, pp. 34–35</li><li>CLRS §2.3.1, the MERGE-SORT procedure, p. 39</li></ul></div><div class="feedback" data-goal="U02-S04-G1" data-session="U02-S04" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S04-G2"><h3>Reading the full MERGE(A, p, q, r) pseudocode, why does merging two already-sorted halves need only a single walk through each half with the pointers i, j, k — what does the main while loop (lines 12-18) do, and what are the two cleanup while loops (lines 20-27) for?</h3><figure class="video" data-lang="en"><figcaption><b>MERGE, step by step: one walk through each half</b><span>3 min · EN</span></figcaption><div class="player"><video src="media/merge-step-by-step.mp4" controls preload="none" playsinline></video></div></figure><section class="prompt"><p class="lead">Ask an AI assistant to teach you — Claude, ChatGPT or Gemini: copy this prompt and paste it there:</p><pre>I am a student in &quot;Introduction to Data Structures and Algorithms&quot;, in the unit &quot;Getting started&quot;. I have just watched a video that merges two sorted halves with the indices i, j and k. Now I want to read the procedure itself.
+
+The question I am working on: Why does merging two already-sorted halves need only a single walk through each half with the pointers i, j, k? What does the main while loop do, and what are the two cleanup while loops for?
+
+Please write pseudocode for MERGE(A, p, q, r), in your own words, and explain it to me. Use exactly this version:
+- A[p:q] and A[q+1:r] are sorted, and both ends of each part are included. Positions in A are numbered from 1.
+- First copy the two parts into new arrays L and R. Positions in L and R are numbered from 0.
+- Set i = 0, j = 0 and k = p.
+- The main while loop runs as long as both L and R still have elements. If L[i] &lt;= R[j] it copies L[i] into A[k], otherwise R[j]. Then it moves the index it used, and k.
+- A first cleanup while loop copies what is left of L, and a second one copies what is left of R.
+- Do not use sentinel (infinity) values.
+
+Then:
+1. Explain each block (copying out, main loop, the two cleanup loops) in one or two sentences.
+2. Ask me these questions, one at a time, and wait for my answer: Why is it enough to compare only L[i] and R[j]? Can both cleanup loops copy something in the same call?
+3. If I am wrong, give me a hint with a small example before you correct me.
+
+Keep it short.</pre><button type="button" class="copy">Copy the prompt</button><span class="meta">5 min</span></section><section class="text"><h4>Optional: play the algorithm</h4><p><a href="https://shiraradshilo.github.io/ds-2027-students/companion/U02/merge-sort-game.html" target="_blank" rel="noopener">Open the merge sort game</a>. You make every decision that merge sort makes, and it explains each wrong move.</p>
+<ul><li><strong>Level 1</strong> (about 3 minutes): merge two sorted halves.</li><li><strong>Levels 2 and 3</strong> (about 5 minutes more): decide which call returns next, and then sort a whole array.</li></ul>
+<p>It is extra practice, and is not counted in this session&#x27;s time.</p><p class="meta">0 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.3.1, the MERGE procedure, p. 36, and its walk-through with Figure 2.3, pp. 37–38</li></ul></div><div class="feedback" data-goal="U02-S04-G2" data-session="U02-S04" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S04-G3"><h3>What is the loop invariant that shows MERGE is correct — what does it claim about the filled part A[p:k-1] and the still-unmerged elements of L and R before each iteration — and how do initialization, maintenance, and termination give you that A[p:r] ends up sorted?</h3><section class="text"><h4>The invariant behind MERGE</h4><p>MERGE copies the two sorted halves into <code>L</code> and <code>R</code>, then fills <code>A</code> from position <code>p</code>. <code>k</code> is the next place to fill; <code>L[i]</code> and <code>R[j]</code> are the first elements not yet copied back.</p>
+<p><strong>Invariant.</strong> At the start of each iteration of the main while loop, <code>A[p:k-1]</code> holds the <code>k - p</code> smallest elements of <code>L</code> and <code>R</code> together, in sorted order. The elements from <code>L[i]</code> onward and from <code>R[j]</code> onward are exactly those not yet copied back.</p>
+<p>For example, with <code>L</code> = ⟨2, 5, 9⟩ and <code>R</code> = ⟨1, 5, 6, 7⟩, after two iterations <code>A</code> starts with 1, 2. Everything still waiting (5, 9 and 5, 6, 7) is at least 2.</p>
+<p><strong>Initialization.</strong> <code>k = p</code>, so <code>A[p:k-1]</code> is empty. <code>i = j = 0</code>, so nothing has been copied back.</p>
+<p><strong>Maintenance.</strong> Assume the invariant. <code>L</code> and <code>R</code> are sorted, so the smallest waiting element is <code>L[i]</code> or <code>R[j]</code>. The loop copies the smaller one into <code>A[k]</code>. By the assumption it is at least as large as everything already placed, so the filled part stays sorted and again holds the smallest elements. Increasing <code>k</code>, and <code>i</code> or <code>j</code>, restores the invariant.</p>
+<p><strong>Termination.</strong> Every iteration uses up one element, so the loop ends, when <code>L</code> or <code>R</code> runs out. The elements left in the other are sorted, and none is smaller than anything placed. A cleanup loop appends them in order. Now <code>A[p:r]</code> holds all the elements, sorted.</p>
+<p><strong>Do not stop when the main loop ends:</strong> at that moment <code>A[p:r]</code> is not complete yet. And notice where sortedness of the halves was used: without it, <code>L[i]</code> need not be the smallest waiting element of <code>L</code>.</p><p class="meta">6 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.3.1, Figure 2.3, p. 37 (watch the filled part of A grow)</li><li>CLRS §2.3, Exercise 2.3-3, p. 44 (the book leaves this proof to you)</li></ul></div><div class="feedback" data-goal="U02-S04-G3" data-session="U02-S04" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S04-G4"><h3>Why does MERGE run in Θ(n) time on n = r - p + 1 elements? Give the counting argument rather than the card intuition.</h3><section class="text"><h4>Count the copies</h4><p>Let <code>n = r - p + 1</code>, the number of elements being merged.</p>
+<ul><li><strong>Copying out.</strong> Each element is copied once, into <code>L</code> or <code>R</code>: <code>n</code> copies.</li><li><strong>Copying back.</strong> There are three while loops. Every iteration of any of them copies exactly <strong>one</strong> element back into <code>A</code>, and every element is copied back exactly <strong>once</strong>. So the three loops <strong>together</strong> make exactly <code>n</code> iterations.</li><li><strong>Everything else</strong> is a fixed number of simple lines.</li></ul>
+<p>Each iteration takes constant time, so the total is roughly proportional to <code>n</code>: Θ(n).</p>
+<p>For halves of 3 and 4 elements, if the main loop makes 6 iterations, the cleanup loops make 1. If it makes 4, they make 3. The sum is always 7.</p>
+<p><strong>The mistake to avoid:</strong> seeing several loops and multiplying. These loops run one after another and share the same <code>n</code> elements, so their counts add up to <code>n</code>.</p><p class="meta">3 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.3.1, why MERGE takes linear time, p. 38</li></ul></div><div class="feedback" data-goal="U02-S04-G4" data-session="U02-S04" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><article class="part" id="U02-S04-G5"><h3>How do the divide, conquer, and combine costs give the recurrence T(n) = 2T(n/2) + Θ(n), and why does that make merge sort Θ(n lg n) — and so faster than insertion sort&#x27;s Θ(n²) once n is large enough?</h3><section class="text"><h4>From three steps to a recurrence</h4><p>Let <code>T(n)</code> be the worst-case time of merge sort on <code>n</code> elements. Add up the three steps:</p>
+<ul><li><strong>Divide:</strong> computing a midpoint takes constant time, Θ(1).</li><li><strong>Conquer:</strong> two calls, each on about <code>n/2</code> elements. Each takes <code>T(n/2)</code>, together <code>2T(n/2)</code>.</li><li><strong>Combine:</strong> MERGE takes Θ(n).</li></ul>
+<p>The constant disappears next to the linear term, which gives <code>T(n) = 2T(n/2) + Θ(n)</code>.</p>
+<p>This is a <strong>recurrence</strong>: it describes the time for <code>n</code> through the time for a smaller input. The base case, one element, takes constant time.</p>
+<p><strong>The result to take as given:</strong> the solution is <code>T(n) = Θ(n lg n)</code>, where <code>lg</code> is the logarithm to base 2. You will see why in Unit 4. This week you need to be able to set the recurrence up and say where each term comes from.</p>
+<p><strong>Why this beats insertion sort.</strong> Compare <code>n · lg n</code> with <code>n · n</code>: a factor of <code>n</code> was traded for a factor of <code>lg n</code>, which grows far more slowly. For <code>n = 1000</code>, <code>lg n</code> is about 10, so <code>n lg n</code> is about 10,000 while n² is 1,000,000.</p>
+<p><strong>&quot;Once n is large enough&quot; matters.</strong> These are orders of growth, with the constants dropped. On small arrays insertion sort may well be faster. But whatever the constants are, from some size on merge sort wins in the worst case.</p><p class="meta">4 min</p></section><div class="more"><b>Read more</b><ul><li>CLRS §2.3.2, Analyzing divide-and-conquer algorithms, pp. 39–41 (merge sort: p. 41)</li></ul></div><div class="feedback" data-goal="U02-S04-G5" data-session="U02-S04" hidden><div class="row"><span>Was this part helpful?</span><button type="button" class="vote" data-value="1" aria-label="Helpful">Helpful</button><button type="button" class="vote" data-value="-1" aria-label="Not helpful">Not helpful</button></div><div class="row stars" role="group" aria-label="Rate this part from 1 to 5"><span>Rate it</span><button type="button" class="star" data-value="1" aria-label="1 of 5">★</button><button type="button" class="star" data-value="2" aria-label="2 of 5">★</button><button type="button" class="star" data-value="3" aria-label="3 of 5">★</button><button type="button" class="star" data-value="4" aria-label="4 of 5">★</button><button type="button" class="star" data-value="5" aria-label="5 of 5">★</button></div><label class="comment">A comment for your teacher (only they read it)<textarea rows="2"></textarea></label><button type="button" class="send">Send</button><p class="sent" aria-live="polite"></p></div></article><nav class="steps"><button type="button" class="go" data-target="U02-S03">← Session 3</button></nav></section>
+</main>
+<footer class="wrap">Home Session Companion · Introduction to Data Structures and Algorithms</footer>
+<script type="application/json" id="companion-config">{"api_url": "https://companion-371-1-0341.shiraradshilo.workers.dev", "course": "371-1-0341", "unit": "U02", "languages": ["en"], "lang": "en"}</script>
+<script>
+{
+const C = JSON.parse(document.getElementById("companion-config").textContent);
+const root = document.documentElement;
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+               set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// light and dark: the student's system setting first, then their choice, remembered
+const themeButton = document.getElementById("theme");
+const dark = () => root.dataset.theme ? root.dataset.theme === "dark"
+  : matchMedia("(prefers-color-scheme: dark)").matches;
+const showTheme = () => { themeButton.textContent = dark() ? "Light" : "Dark"; };
+themeButton.addEventListener("click", () => {
+  root.dataset.theme = dark() ? "light" : "dark"; store.set("companion-theme", root.dataset.theme); showTheme();
+});
+showTheme();
+
+// one session at a time
+const sessions = [...document.querySelectorAll(".session")];
+const tabs = [...document.querySelectorAll(".tab")];
+// the address says which session (#session-2) — not an element's id, so changing it never scrolls
+function show(id, how) {
+  if (!sessions.some(s => s.id === id)) id = sessions[0] && sessions[0].id;
+  const session = sessions.find(s => s.id === id);
+  sessions.forEach(s => { s.hidden = s !== session; });
+  tabs.forEach(t => t.setAttribute("aria-current", String(t.dataset.target === id)));
+  if (how === "go") document.querySelector(".tabs").scrollIntoView({behavior: "smooth"});
+  if (how !== "load" && session) history.replaceState(null, "", "#session-" + session.dataset.number);
+}
+document.querySelectorAll(".tab, .go").forEach(b => b.addEventListener("click",
+  () => show(b.dataset.target, b.classList.contains("go") ? "go" : "tab")));
+const hash = decodeURIComponent(location.hash.slice(1));
+const byNumber = sessions.find(s => "session-" + s.dataset.number === hash);
+const target = !byNumber && hash && document.getElementById(hash);
+show(byNumber ? byNumber.id : target ? (target.closest(".session") || {}).id : "", "load");
+if (target) target.scrollIntoView();
+
+// A YouTube video does not play in a page opened from a file (YouTube's error 153): there, it
+// becomes a link. Published on the web, it plays in the page.
+if (location.protocol === "file:") document.querySelectorAll(".player iframe").forEach(frame => {
+  const id = frame.src.split("/embed/")[1];
+  const link = document.createElement("a");
+  link.href = "https://www.youtube.com/watch?v=" + id; link.target = "_blank"; link.rel = "noopener";
+  link.className = "offline"; link.textContent = "Watch on YouTube — it plays here once the page is on the web";
+  frame.replaceWith(link);
+});
+
+// videos in the student's language, where a part has one in it
+const langButtons = [...document.querySelectorAll(".lang")];
+function language(code) {
+  langButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === code)));
+  document.querySelectorAll(".part").forEach(part => {
+    const videos = [...part.querySelectorAll(".video")];
+    const any = videos.some(v => v.dataset.lang === code);
+    videos.forEach(v => { v.hidden = any && v.dataset.lang && v.dataset.lang !== code; });
+  });
+  store.set("companion-lang", code);
+}
+if (langButtons.length) {
+  langButtons.forEach(b => b.addEventListener("click", () => language(b.dataset.lang)));
+  const saved = store.get("companion-lang");
+  language(C.languages.includes(saved) ? saved : C.languages.includes(C.lang) ? C.lang : C.languages[0]);
+}
+
+// questions on the videos, checked here
+document.querySelectorAll(".question").forEach(q => {
+  const result = q.querySelector(".result");
+  q.querySelector(".check").addEventListener("click", () => {
+    let right;
+    if (q.dataset.kind === "mc") {
+      const picked = q.querySelector("input:checked");
+      if (!picked) { result.textContent = "Pick an answer first."; result.className = "result"; return; }
+      right = picked.hasAttribute("data-correct");
+    } else {
+      const input = q.querySelector("input");
+      const value = parseFloat(input.value.replace(",", "."));
+      if (Number.isNaN(value)) { result.textContent = "Type a number first."; result.className = "result"; return; }
+      right = Math.abs(value - parseFloat(input.dataset.answer)) <= parseFloat(input.dataset.tolerance || "0");
+    }
+    result.textContent = (right ? "Right. " : "Not quite. ") + (q.dataset.explain || "");
+    result.className = "result " + (right ? "good" : "bad");
+  });
+});
+
+// prompts for the Companion Agent
+document.querySelectorAll(".prompt .copy").forEach(b => b.addEventListener("click", async () => {
+  const text = b.parentElement.querySelector("pre").textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("pre"));
+              const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected — press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy the prompt"; }, 2500);
+}));
+
+// feedback: only when the course names a server (course.yaml companion.api_url)
+if (C.api_url) {
+  let client = store.get("companion-client");
+  if (!client) { client = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("companion-client", client); }
+  const endpoint = C.api_url.replace(/\/+$/, "") + "/v1/feedback";
+  const send = (box, kind, value, text) => fetch(endpoint, {method: "POST", headers: {"Content-Type": "text/plain"},
+    body: JSON.stringify({v: 1, course: C.course, unit: C.unit, session: box.dataset.session, goal: box.dataset.goal,
+                          kind, value, text, client, at: new Date().toISOString()})});
+  document.querySelectorAll(".feedback").forEach(box => {
+    box.hidden = false;
+    const note = box.querySelector(".sent");
+    const said = (ok) => { note.textContent = ok ? "Sent — thank you." : "Could not send it; try again later."; };
+    const pick = (selector, value) => box.querySelectorAll(selector).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.value === value)));
+    const keyOf = kind => "companion-" + kind + "-" + box.dataset.goal;
+    const votes = [["vote", ".vote"], ["rating", ".star"]];
+    votes.forEach(([kind, selector]) => {
+      const saved = store.get(keyOf(kind));
+      if (saved) pick(selector, saved);
+      box.querySelectorAll(selector).forEach(b => b.addEventListener("click", () => {
+        pick(selector, b.dataset.value); store.set(keyOf(kind), b.dataset.value);
+        send(box, kind, Number(b.dataset.value), "").then(r => said(r.ok || r.type === "opaque"), () => said(false));
+      }));
+    });
+    box.querySelector(".send").addEventListener("click", () => {
+      const area = box.querySelector("textarea"); const text = area.value.trim();
+      if (!text) { note.textContent = "Write something first."; return; }
+      send(box, "comment", null, text).then(r => { const ok = r.ok || r.type === "opaque"; said(ok); if (ok) area.value = ""; }, () => said(false));
+    });
+  });
+}
+}
+</script>
+<script>// Runs after the plugin's own script: adds the numbered cells, labels, progress and prompt previews.
+"use strict";
+(() => {
+const $ = (s, r = document) => [...r.querySelectorAll(s)];
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// opening: a small array that insertion sort puts in order once
+const h1 = document.querySelector("h1"), intro = document.querySelector(".intro");
+const hero = make("div", "hero"), words = make("div"), bars = make("div", "bars");
+bars.setAttribute("aria-hidden", "true");
+h1.before(hero); words.append(h1, intro); hero.append(words, bars);
+const A = still ? [1, 2, 3, 4, 5, 6, 7, 8] : [5, 2, 7, 4, 8, 1, 6, 3];
+const cells = A.map(() => bars.appendChild(make("i")));
+const paint = key => cells.forEach((c, n) => { c.style.height = 12 + A[n] * 11 + "%"; c.className = n === key ? "key" : ""; });
+paint(-1);
+if (!still) {
+  let i = 1, j = 1;
+  const step = () => {
+    if (i >= A.length) return paint(-1);
+    if (j > 0 && A[j - 1] > A[j]) { [A[j - 1], A[j]] = [A[j], A[j - 1]]; j--; } else { i++; j = i; }
+    paint(i < A.length ? j : -1); setTimeout(step, 420);
+  };
+  setTimeout(step, 900);
+}
+
+// sessions, numbered
+const sessions = $(".session"), tabs = $(".tab");
+tabs.forEach(t => {
+  const s = document.getElementById(t.dataset.target); t.dataset.n = s.dataset.number;
+  t.setAttribute("aria-label", `Session ${s.dataset.number}: ${t.querySelector("small").textContent}`);
+});
+
+// students need the time, not the planning budget: "about 27 of 25 minutes" becomes "about 27 minutes"
+$(".eyebrow").forEach(e => { e.textContent = e.textContent.replace(/ of \d+(\.\d+)? minutes/, " minutes"); });
+
+// what each item asks the student to do
+function tag(item, name, time, title) {
+  const row = make("p", "kind"); row.append(make("b", "", name));
+  if (time) row.append(make("span", "", time));
+  item.prepend(row); if (title) row.after(make("h4", "", title));
+}
+$(".part > .text").forEach(t => {
+  const time = t.querySelector(".meta").textContent, game = t.querySelector('a[href*="game"]');
+  tag(t, game ? "Play" : "Read", time === "0 min" ? "optional" : time);
+});
+$(".part > .video").forEach(v => {
+  const [title, time] = [v.querySelector("figcaption b").textContent, v.querySelector("figcaption span").textContent.split(" · ")[0]];
+  tag(v, "Watch", time, title);
+});
+$(".part > .prompt").forEach(p => {
+  tag(p, "Ask an AI", p.querySelector(".meta").textContent);
+  const pre = p.querySelector("pre"), copy = p.querySelector(".copy"), open = make("button", "", "Show the whole prompt");
+  open.type = "button"; open.setAttribute("aria-expanded", "false"); p.classList.add("short");
+  open.onclick = () => {
+    const short = p.classList.toggle("short");
+    open.textContent = short ? "Show the whole prompt" : "Show less"; open.setAttribute("aria-expanded", String(!short));
+  };
+  pre.after(open);                      // Copy stays the plugin's button, a direct child it looks up from
+  copy.before(open); copy.style.marginRight = "10px"; p.insertBefore(copy, open);
+});
+
+// parts as cells, and the student's own progress (kept in this browser only)
+sessions.forEach(s => {
+  const parts = $(".part", s), bar = make("nav", "progress"), say = make("span");
+  bar.setAttribute("aria-label", "Parts of this session");
+  const marks = parts.map((part, n) => {
+    const h3 = part.querySelector("h3"), text = make("span"); text.append(...h3.childNodes);
+    const cell = make("span", "cell", n + 1); cell.setAttribute("aria-hidden", "true"); h3.append(cell, text);
+    const link = make("a", n === parts.length - 1 ? "last" : "", n + 1);
+    link.href = "#" + part.id; link.onclick = e => { e.preventDefault(); part.scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
+    bar.append(link);
+    const row = make("div", "finish"), done = make("button"); done.type = "button"; row.append(done);
+    const key = "companion-done-" + part.id;
+    const mark = { done: store.get(key) === "1", show() {
+      done.textContent = mark.done ? "Done ✓" : "I can answer this question"; done.setAttribute("aria-pressed", String(mark.done));
+      link.classList.toggle("done", mark.done); link.setAttribute("aria-label", `Part ${n + 1}${mark.done ? ", done" : ""}`);
+    } };
+    done.onclick = () => { mark.done = !mark.done; store.set(key, mark.done ? "1" : "0"); mark.show(); count(); };
+    part.querySelector(".feedback").before(row); mark.show();
+    return mark;
+  });
+  const count = () => { say.textContent = `${marks.filter(m => m.done).length} of ${marks.length} done`; };
+  count(); bar.append(say); s.querySelector("header").append(bar);
+});
+
+// the comment box opens when it is wanted
+$(".feedback").forEach(f => {
+  const box = make("details"); box.append(make("summary", "", "Write a comment to your teacher"));
+  f.querySelector(".comment").before(box); box.append(f.querySelector(".comment"), f.querySelector(".send"));
+});
+})();
+</script>
+</body>
+</html>
