@@ -76,7 +76,7 @@ function frame(title, intro) {
     wrong(text) { mistakes++; score.textContent = "Mistakes: " + mistakes; this.tell(text, "bad"); } };
 }
 
-/* ---- one merge: the student plays lines 12-27 of MERGE ---- */
+/* ---- one merge: the student plays the three loops of MERGE ---- */
 function playMerge(ui, A, p, q, r, finished) {
   const L = A.slice(p - 1, q), R = A.slice(q, r), total = r - p + 1;
   let i = 0, j = 0, k = p, compared = 0, moved = 0, message = null;
@@ -112,7 +112,7 @@ function playMerge(ui, A, p, q, r, finished) {
   }
   function choose(name) {
     if (i === L.length || j === R.length) {
-      return ui.wrong(`${i === L.length ? "L" : "R"} has run out, so there is nothing left to compare. The main loop (lines 12–18) has ended. What happens to the rest?`);
+      return ui.tell(`${i === L.length ? "L" : "R"} has run out, so there is nothing left to compare and the main loop has ended. Use the button below to copy the rest.`);
     }
     const right = L[i] <= R[j] ? "L" : "R";
     if (name !== right) {
@@ -140,7 +140,7 @@ function playMerge(ui, A, p, q, r, finished) {
 function sortedHalf(n, pool) { const s = []; while (s.length < n) s.push(1 + rand(pool)); return s.sort((a, b) => a - b); }
 function level1() {
   mistakes = 0;
-  const a = 3 + rand(2), b = 7 - a, L = sortedHalf(a, 9), R = sortedHalf(b, 9);
+  const a = 4, b = 3, L = sortedHalf(a, 9), R = sortedHalf(b, 9);
   if (!L.some(v => R.includes(v))) { R[rand(b)] = L[rand(a)]; R.sort((x, y) => x - y); }
   const ui = frame("Level 1: merge two sorted halves", `The two halves of A were sorted and copied into L and R. Merge them back into A[1:7].`);
   playMerge(ui, [...L, ...R], 1, a, 7, res => {
