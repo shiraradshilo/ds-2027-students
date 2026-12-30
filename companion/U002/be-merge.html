@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="terracotta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be MERGE</title>
+<script>try{var t=localStorage.getItem("companion-theme");if(t)document.documentElement.dataset.theme=t;var h=localStorage.getItem("companion-hue");if(h)document.documentElement.dataset.palette=h}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root[data-palette="terracotta"]{color-scheme:light;--bg:#faf6f2;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#b4431f;--accent-ink:#ffffff;--deep:#8a3215;--accent-soft:#fbe7de;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="terracotta"][data-theme=dark]{color-scheme:dark;--bg:#14100e;--card:#1e1916;--ink:#f3f2f0;--muted:#b3b1ad;--line:#3a302a;--edge:#625f5b;--accent:#ff9068;--accent-ink:#12100e;--deep:#ffc2ab;--accent-soft:#40261b;--note:#291e18;--note-line:#5e4030;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="terracotta"]:not([data-theme=light]){color-scheme:dark;--bg:#14100e;--card:#1e1916;--ink:#f3f2f0;--muted:#b3b1ad;--line:#3a302a;--edge:#625f5b;--accent:#ff9068;--accent-ink:#12100e;--deep:#ffc2ab;--accent-soft:#40261b;--note:#291e18;--note-line:#5e4030;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="indigo"]{color-scheme:light;--bg:#f5f6fa;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#3538cd;--accent-ink:#ffffff;--deep:#2a2da4;--accent-soft:#e8e9fc;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="indigo"][data-theme=dark]{color-scheme:dark;--bg:#0e0e12;--card:#18181e;--ink:#f3f2f0;--muted:#b3b1ad;--line:#303038;--edge:#625f5b;--accent:#8f9dff;--accent-ink:#12100e;--deep:#c3cbff;--accent-soft:#262a45;--note:#1d1e2a;--note-line:#434a78;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="indigo"]:not([data-theme=light]){color-scheme:dark;--bg:#0e0e12;--card:#18181e;--ink:#f3f2f0;--muted:#b3b1ad;--line:#303038;--edge:#625f5b;--accent:#8f9dff;--accent-ink:#12100e;--deep:#c3cbff;--accent-soft:#262a45;--note:#1d1e2a;--note-line:#434a78;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="teal"]{color-scheme:light;--bg:#f3f8f7;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#0f766e;--accent-ink:#ffffff;--deep:#0b5a54;--accent-soft:#dcf1ee;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="teal"][data-theme=dark]{color-scheme:dark;--bg:#0d1010;--card:#171b1b;--ink:#f3f2f0;--muted:#b3b1ad;--line:#2e3535;--edge:#625f5b;--accent:#2dd4bf;--accent-ink:#12100e;--deep:#99f0e4;--accent-soft:#173733;--note:#182422;--note-line:#2b5a53;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="teal"]:not([data-theme=light]){color-scheme:dark;--bg:#0d1010;--card:#171b1b;--ink:#f3f2f0;--muted:#b3b1ad;--line:#2e3535;--edge:#625f5b;--accent:#2dd4bf;--accent-ink:#12100e;--deep:#99f0e4;--accent-soft:#173733;--note:#182422;--note-line:#2b5a53;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="violet"]{color-scheme:light;--bg:#f8f6fc;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#6d28d9;--accent-ink:#ffffff;--deep:#4c1d95;--accent-soft:#ede7fb;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="violet"][data-theme=dark]{color-scheme:dark;--bg:#100e13;--card:#1a181f;--ink:#f3f2f0;--muted:#b3b1ad;--line:#33303a;--edge:#625f5b;--accent:#b194ff;--accent-ink:#12100e;--deep:#d9caff;--accent-soft:#332a4a;--note:#221d2c;--note-line:#55467d;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="violet"]:not([data-theme=light]){color-scheme:dark;--bg:#100e13;--card:#1a181f;--ink:#f3f2f0;--muted:#b3b1ad;--line:#33303a;--edge:#625f5b;--accent:#b194ff;--accent-ink:#12100e;--deep:#d9caff;--accent-soft:#332a4a;--note:#221d2c;--note-line:#55467d;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="forest"]{color-scheme:light;--bg:#f4f8f5;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#1f5c3d;--accent-ink:#ffffff;--deep:#123a26;--accent-soft:#e0eee5;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="forest"][data-theme=dark]{color-scheme:dark;--bg:#0e100e;--card:#181b18;--ink:#f3f2f0;--muted:#b3b1ad;--line:#303530;--edge:#625f5b;--accent:#5ddb86;--accent-ink:#12100e;--deep:#b4f3c8;--accent-soft:#1d3a27;--note:#1a241c;--note-line:#325c3f;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="forest"]:not([data-theme=light]){color-scheme:dark;--bg:#0e100e;--card:#181b18;--ink:#f3f2f0;--muted:#b3b1ad;--line:#303530;--edge:#625f5b;--accent:#5ddb86;--accent-ink:#12100e;--deep:#b4f3c8;--accent-soft:#1d3a27;--note:#1a241c;--note-line:#325c3f;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="burgundy"]{color-scheme:light;--bg:#fbf6f7;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#8a1f3c;--accent-ink:#ffffff;--deep:#5c1327;--accent-soft:#f7e3e8;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="burgundy"][data-theme=dark]{color-scheme:dark;--bg:#130f10;--card:#1d1819;--ink:#f3f2f0;--muted:#b3b1ad;--line:#393032;--edge:#625f5b;--accent:#ff7d96;--accent-ink:#12100e;--deep:#ffc0cc;--accent-soft:#45222b;--note:#2a1c1f;--note-line:#693742;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="burgundy"]:not([data-theme=light]){color-scheme:dark;--bg:#130f10;--card:#1d1819;--ink:#f3f2f0;--muted:#b3b1ad;--line:#393032;--edge:#625f5b;--accent:#ff7d96;--accent-ink:#12100e;--deep:#ffc0cc;--accent-soft:#45222b;--note:#2a1c1f;--note-line:#693742;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="ocean"]{color-scheme:light;--bg:#f3f8fa;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#0d5c75;--accent-ink:#ffffff;--deep:#083c4d;--accent-soft:#ddeef4;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="ocean"][data-theme=dark]{color-scheme:dark;--bg:#0d0f12;--card:#171a1e;--ink:#f3f2f0;--muted:#b3b1ad;--line:#2f343a;--edge:#625f5b;--accent:#45bdf5;--accent-ink:#12100e;--deep:#b0e2fb;--accent-soft:#1a3547;--note:#18222a;--note-line:#2c546b;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="ocean"]:not([data-theme=light]){color-scheme:dark;--bg:#0d0f12;--card:#171a1e;--ink:#f3f2f0;--muted:#b3b1ad;--line:#2f343a;--edge:#625f5b;--accent:#45bdf5;--accent-ink:#12100e;--deep:#b0e2fb;--accent-soft:#1a3547;--note:#18222a;--note-line:#2c546b;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root[data-palette="amber"]{color-scheme:light;--bg:#faf8f2;--card:#ffffff;--ink:#1c1b1a;--muted:#5f5d59;--line:#e6e3de;--edge:#cbc7c0;--accent:#8a5a00;--accent-ink:#ffffff;--deep:#6b4500;--accent-soft:#fbefd2;--note:#fff6df;--note-line:#f0dca4;--good:#1d7a3a;--bad:#b3261e;--star:#b87a00}
+:root[data-palette="amber"][data-theme=dark]{color-scheme:dark;--bg:#16130f;--card:#201c16;--ink:#f3f2f0;--muted:#b3b1ad;--line:#3a3327;--edge:#625f5b;--accent:#fbbf24;--accent-ink:#12100e;--deep:#fde68a;--accent-soft:#42340f;--note:#2a2413;--note-line:#6b5a22;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}
+@media (prefers-color-scheme:dark){:root[data-palette="amber"]:not([data-theme=light]){color-scheme:dark;--bg:#16130f;--card:#201c16;--ink:#f3f2f0;--muted:#b3b1ad;--line:#3a3327;--edge:#625f5b;--accent:#fbbf24;--accent-ink:#12100e;--deep:#fde68a;--accent-soft:#42340f;--note:#2a2413;--note-line:#6b5a22;--good:#86efac;--bad:#ff9b8f;--star:#fbbf24}}
+:root{--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--sans)}
+a{color:var(--accent)}
+button{font:500 16px/1.2 var(--sans);color:var(--ink);min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--edge);background:transparent;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:is(button,a,h1,h2):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 24px;border-bottom:1px solid var(--line);font-size:16px}
+.tools{display:flex;gap:4px;align-items:center}
+#theme{width:44px;padding:0;border-color:transparent;display:flex;align-items:center;justify-content:center}#theme:hover{background:var(--accent-soft)}
+.hue{position:relative;display:flex}
+#hue{width:44px;padding:0;border-color:transparent;display:flex;align-items:center;justify-content:center}
+#hue:hover{background:var(--accent-soft)}
+:is(#hue,#theme,#menu,#hues button,.copy){border-radius:50%}
+#hue span{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+#hues{position:absolute;top:50px;right:-48px;z-index:2;display:grid;grid-template-columns:repeat(4,44px);padding:8px;border-radius:12px;background:var(--card);
+border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.16)}
+#hues button{width:44px;padding:0;border:0;display:flex;align-items:center;justify-content:center}
+#hues span{width:24px;height:24px;border-radius:50%;transition:transform .15s}#hues button:hover span{transform:scale(1.15)}
+#hues [aria-pressed=true] span{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+main{max-width:680px;margin:0 auto;padding:32px 20px 48px}
+h1{font:600 30px/1.2 var(--serif);margin:0 0 6px}
+h2{font:600 22px/1.3 var(--serif);margin:0 0 4px;outline-offset:4px}
+p{margin:0 0 12px}
+.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:20px}
+.row{display:grid;grid-template-columns:28px 1fr;align-items:start;margin-top:14px}
+.name{font:600 20px/52px var(--serif)}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,64px));gap:6px}
+.num{display:flex;align-items:center;justify-content:center;width:100%;height:52px;padding:0;border-radius:8px;border:1px solid var(--line);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+button.num{border:1.5px solid var(--edge)}
+button.num:hover{border-color:var(--accent);background:var(--accent-soft)}
+.used{color:var(--muted);border-style:dashed;text-decoration:line-through;font-weight:400}
+.empty{border-style:dashed;border-color:var(--edge)}
+.placed{background:var(--accent-soft);border-color:transparent;color:var(--deep)}
+.say{min-height:58px;margin:18px 0 0;padding-left:14px;border-left:3px solid var(--line)}
+.say.no{border-color:var(--bad)}.say.no b{color:var(--bad)}
+.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;margin-top:14px}
+.go:hover{border-color:var(--accent);filter:brightness(1.08)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:16px;line-height:1.3}
+.ask{font:600 26px/1.3 var(--serif);margin:22px 0 8px}
+@media (max-width:480px){header{padding:8px 14px}main{padding:22px 12px 36px}.card{padding:16px 12px}.row{grid-template-columns:22px 1fr}.cells{gap:4px}.num{font-size:18px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">Back to the page</a><div class="tools"><div class="hue"><button type="button" id="hue" aria-label="Colour" title="Colour" aria-expanded="false" aria-controls="hues"><span></span></button>
+  <div id="hues" role="group" aria-label="Colour" hidden><button type="button" data-hue="terracotta" aria-label="Terracotta" title="Terracotta"><span style="background:#b4431f;background:light-dark(#b4431f,#ff9068)"></span></button><button type="button" data-hue="indigo" aria-label="Indigo" title="Indigo"><span style="background:#3538cd;background:light-dark(#3538cd,#8f9dff)"></span></button><button type="button" data-hue="teal" aria-label="Teal" title="Teal"><span style="background:#0f766e;background:light-dark(#0f766e,#2dd4bf)"></span></button><button type="button" data-hue="violet" aria-label="Violet" title="Violet"><span style="background:#6d28d9;background:light-dark(#6d28d9,#b194ff)"></span></button><button type="button" data-hue="forest" aria-label="Forest" title="Forest"><span style="background:#1f5c3d;background:light-dark(#1f5c3d,#5ddb86)"></span></button><button type="button" data-hue="burgundy" aria-label="Burgundy" title="Burgundy"><span style="background:#8a1f3c;background:light-dark(#8a1f3c,#ff7d96)"></span></button><button type="button" data-hue="ocean" aria-label="Ocean" title="Ocean"><span style="background:#0d5c75;background:light-dark(#0d5c75,#45bdf5)"></span></button><button type="button" data-hue="amber" aria-label="Amber" title="Amber"><span style="background:#8a5a00;background:light-dark(#8a5a00,#fbbf24)"></span></button></div></div>
+<button type="button" id="theme" aria-label="Switch light or dark" title="Light or dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div></header>
+<main>
+<h1>Be MERGE</h1>
+<p class="sub">L and R are sorted. Tap the number that goes to A next.</p>
+<noscript><p>This game needs JavaScript.</p></noscript>
+<section class="card" id="card"></section>
+</main>
+<script>
+const ROUNDS = [
+  {title: "Two sorted rows", L: [14, 27, 38, 45], R: [19, 22, 41, 53]},
+  {title: "Two equal numbers", hint: "If two numbers are equal, MERGE takes the one from L.", L: [16, 25, 34], R: [21, 25, 48]},
+  {title: "One row runs out early", L: [31, 46, 58, 72], R: [13, 24]}
+];
+const card = document.getElementById("card"), scores = [];
+let round, i, j, A, comparisons;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const total = r => r.L.length + r.R.length;
+
+function begin(n) {
+  round = n; i = j = comparisons = 0; A = [];
+  draw("Which number goes to A first?");
+  if (n || scores.length) card.querySelector("h2").focus();
+}
+
+/* one row of numbers; those before `at` are used. Nothing shows the student which ones to compare. */
+function row(name, values, at, size, playing) {
+  const line = el("div", "row"), cells = el("div", "cells");
+  line.append(el("div", "name", name), cells);
+  line.setAttribute("role", "group");
+  line.setAttribute("aria-label", "Row " + name);
+  cells.style.setProperty("--n", size);
+  for (let p = 0; p < size; p++) {
+    const v = values[p];
+    let c;
+    if (name === "A") c = el("div", "num " + (v === undefined ? "empty" : "placed"), v ?? "");
+    else if (p >= at && playing) {
+      c = el("button", "num", v); c.type = "button"; c.dataset.row = name; c.dataset.at = p;
+      c.setAttribute("aria-label", v + ", from " + name);
+      c.onclick = () => tap(name, p);
+    } else {
+      c = el("div", "num" + (p < at ? " used" : ""), v);
+      if (p < at) c.setAttribute("aria-label", v + ", used");
+    }
+    cells.append(c);
+  }
+  return line;
+}
+
+function draw(message, wrong) {
+  const r = ROUNDS[round], main = i < r.L.length && j < r.R.length, done = A.length === total(r);
+  const head = el("h2", "", `Round ${round + 1} of ${ROUNDS.length}: ${r.title}`); head.tabIndex = -1;
+  const say = el("p", "say" + (wrong ? " no" : "")); say.setAttribute("role", "status");
+  card.replaceChildren(head);
+  if (r.hint) card.append(el("p", "sub", r.hint));
+  card.append(row("L", r.L, i, r.L.length, main), row("R", r.R, j, r.R.length, main), row("A", A, A.length, total(r)), say);
+  if (wrong) say.append(el("b", "", "Not yet. "));
+  say.append(message);
+  if (!main && !done) button("Copy the rest", rest);
+  if (done) {
+    card.append(el("p", "", ""));
+    card.lastChild.append(el("b", "", `Copies back to A: ${A.length}`), `, for ${total(r)} elements. `, el("b", "", `Comparisons: ${comparisons}`), ".");
+    round + 1 < ROUNDS.length ? button("Next round", () => begin(round + 1)) : button("See all three rounds", finish);
+  }
+}
+
+function button(text, act) { const b = el("button", "go", text); b.type = "button"; b.onclick = act; card.append(b); return b; }
+
+function tap(name, p) {
+  const r = ROUNDS[round], l = r.L[i], q = r.R[j], v = r[name][p], first = name === "L" ? i : j;
+  const why = p > first ? `A number before ${v} in ${name} is still waiting, and it is smaller.`
+    : name === "L" && l > q ? `A smaller number than ${v} is waiting in R.`
+    : name === "R" && q > l ? `A smaller number than ${v} is waiting in L.`
+    : name === "R" && q === l ? `There is also a ${v} in L, and that one goes first.` : "";
+  if (why) { draw(why, true); return focusOn(name, p); }
+  comparisons++;
+  A.push(v); name === "L" ? i++ : j++;
+  const out = i === r.L.length ? "L" : j === r.R.length ? "R" : "";
+  draw(out ? `${out} has run out. What about the rest of ${out === "L" ? "R" : "L"}?` : `${v} goes to A. Which number is next?`);
+  focusOn(name, p + 1);
+}
+
+function focusOn(name, p) { (card.querySelector(`button[data-row=${name}][data-at="${p}"]`) || card.querySelector(".go")).focus(); }
+
+function rest() {
+  const r = ROUNDS[round], n = total(r) - A.length;
+  A.push(...r.L.slice(i), ...r.R.slice(j)); i = r.L.length; j = r.R.length;
+  scores[round] = {elements: total(r), copies: A.length, comparisons};
+  draw(`${n === 1 ? "1 number" : n + " numbers"} copied, with no more comparisons. The rest was already in order, and nothing in A is larger. You never went back in L or R.`);
+  focusOn("none");
+}
+
+function finish() {
+  const head = el("h2", "", "Your three rounds"), table = el("table"); head.tabIndex = -1;
+  const line = (tag, cells) => { const tr = el("tr"); cells.forEach(c => tr.append(el(tag, "", c))); table.append(tr); };
+  line("th", ["Round", "Elements", "Copies back to A", "Comparisons"]);
+  scores.forEach((s, n) => line("td", [n + 1, s.elements, s.copies, s.comparisons]));
+  table.querySelectorAll("th").forEach(h => h.scope = "col");
+  card.replaceChildren(head, table, el("p", "ask", "Why is this Θ(n)?"), el("p", "sub", "Answer in your own words, then go back to the page."));
+  button("Play again", () => { begin(0); });
+  head.focus();
+}
+
+/* the arrow keys move between the waiting numbers */
+card.addEventListener("keydown", e => {
+  const {row: name, at} = e.target.dataset, step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+  if (!name || !/^Arrow/.test(e.key)) return;
+  e.preventDefault();
+  const there = [...card.querySelectorAll(`button[data-row=${step ? name : e.key === "ArrowUp" ? "L" : "R"}]`)];
+  const to = step ? there.find(b => +b.dataset.at === +at + step)
+    : there.reduce((a, b) => Math.abs(b.dataset.at - at) < Math.abs(a.dataset.at - at) ? b : a);
+  if (to) to.focus();
+});
+
+/* colour and light or dark: as on the page, and remembered with it */
+const root = document.documentElement, theme = document.getElementById("theme");
+const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const showTheme = () => theme.setAttribute("aria-pressed", String(dark()));
+theme.onclick = () => { root.dataset.theme = dark() ? "light" : "dark"; keep("companion-theme", root.dataset.theme); showTheme(); };
+showTheme();
+const hue = document.getElementById("hue"), hues = document.getElementById("hues"), swatches = [...hues.children];
+const showHues = on => { hues.hidden = !on; hue.setAttribute("aria-expanded", String(on)); };
+const pressHue = () => swatches.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hue === root.dataset.palette)));
+hue.onclick = () => showHues(hues.hidden);
+swatches.forEach(b => b.onclick = () => { root.dataset.palette = b.dataset.hue; keep("companion-hue", b.dataset.hue); pressHue(); });
+document.addEventListener("click", e => { if (!e.target.closest(".hue")) showHues(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !hues.hidden) { showHues(false); hue.focus(); } });
+pressHue();
+begin(0);
+</script>
+</body>
+</html>
