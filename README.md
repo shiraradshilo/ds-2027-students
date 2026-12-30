@@ -27,6 +27,12 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 - **Say where you are.** A new chat may not know what you said in an old one. For example: *"I am in Unit 2, Session 3. I did not understand the worst case of insertion sort."*
 - **Keep your own notes in another folder**, so that they do not get in the way when you update this one.
 
+### Other ways to use it
+
+- **Cursor or Copilot:** open the same folder. They read the mentor's rules too.
+- **No Git:** choose **Code → Download ZIP** at the top of this page, and open the folder in your tool. When new files are added, download it again.
+- **A chat in the browser** (ChatGPT, Claude or Gemini): attach [AGENTS.md](AGENTS.md) and the file you are working on, and ask it to follow the rules in AGENTS.md.
+
 You can say at any time: **easier**, **harder**, **quiz me**, **just tell me**.
 
 <!-- class-kit:start -->
