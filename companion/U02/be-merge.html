@@ -171,7 +171,7 @@ function rest() {
   const r = ROUNDS[round], n = total(r) - A.length;
   A.push(...r.L.slice(i), ...r.R.slice(j)); i = r.L.length; j = r.R.length;
   scores[round] = {elements: total(r), copies: A.length, comparisons};
-  draw(`${n === 1 ? "1 number" : n + " numbers"} copied, with no more comparisons. The rest was already in order, and nothing in A is larger. You never went back in L or R.`);
+  draw(`${n === 1 ? "1 number" : n + " numbers"} copied, with no more comparisons. The rest was already in order. You never went back in L or R.`);
   focusOn("none");
 }
 

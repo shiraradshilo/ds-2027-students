@@ -121,18 +121,18 @@ Notation:
 
 | Unit | Topic |
 |---|---|
-| 1 | Algorithms: problems, correctness, efficiency (ch. 1) |
-| 2 | Getting started: insertion sort, loop invariants, running time, merge sort (ch. 2) |
+| 1 | Algorithms: problems, the sorting problem, correctness, efficiency (ch. 1) |
+| 2 | Introduction: insertion sort, loop invariants, running time, divide and conquer, merge sort (ch. 2) |
 | 3 | Characterizing running times: O, Ω, Θ, growth of functions (ch. 3) |
-| 4 | Divide-and-conquer: recurrences, Strassen, substitution, recursion trees, master method (§4.1–4.5) |
-| 5 | Heapsort and priority queues (ch. 6) |
+| 4 | Divide-and-conquer: matrix multiplication, Strassen, substitution, recursion trees, master method (§4.1–4.5) |
+| 5 | Heapsort: heaps, heapsort, priority queues (ch. 6) |
 | 6 | Quicksort: partitioning, randomized quicksort (ch. 7) |
 | 7 | Sorting in linear time: the lower bound, counting, radix and bucket sort (ch. 8) |
 | 8 | Medians and order statistics: selection (ch. 9) |
-| 9 | Elementary data structures: arrays, stacks, queues, linked lists, rooted trees (ch. 10) |
+| 9 | Elementary data structures: stacks, queues, linked lists, rooted trees (ch. 10) |
 | 10 | Hash tables: hash functions, chaining, open addressing (ch. 11) |
 | 11 | Binary search trees, and an introduction to red-black trees (ch. 12–13) |
-| 12 | Elementary graph algorithms: BFS, DFS, topological sort (§20.1–20.4) |
+| 12 | Elementary graph algorithms: representing graphs, BFS, DFS; if time permits, topological sort and strongly connected components (ch. 20) |
 
 Stay with the unit the student is in. If something belongs to a later unit, say so in one sentence and
 come back.

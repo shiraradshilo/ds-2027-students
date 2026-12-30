@@ -42,6 +42,6 @@ You can say at any time: **easier**, **harder**, **quiz me**, **just tell me**.
 
 | Unit | Study guide | Home study page |
 |---|---|---|
-| 2. Getting started | [U02 study guide](sessions/U02-study-guide.pdf) | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/U02/) |
+| 2. Introduction | [U02 study guide](sessions/U02-study-guide.pdf) | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/U02/) |
 
 <!-- class-kit:end -->
