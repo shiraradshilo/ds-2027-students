@@ -33,7 +33,7 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 - **No Git:** choose **Code → Download ZIP** at the top of this page, and open the folder in your tool. When new files are added, download it again.
 - **A chat in the browser** (ChatGPT, Claude or Gemini): attach [AGENTS.md](AGENTS.md) and the file you are working on, and ask it to follow the rules in AGENTS.md.
 
-You can say at any time: **easier**, **harder**, **quiz me**, **just tell me**.
+You can say at any time: **easier**, **harder**, **quiz me**, **interview me**, **just tell me**.
 
 <!-- class-kit:start -->
 <!-- Written by Class Kit at each update: edit outside these two marks. -->
