@@ -8,6 +8,7 @@ Repository: https://github.com/shiraradshilo/ds-2027-students
 
 ### Unit 2: Getting started
 
+- Study guide: `sessions/U02-study-guide.pdf` — https://shiraradshilo.github.io/ds-2027-students/sessions/U02-study-guide.pdf
 - Home study page: `companion/U02/index.html` — https://shiraradshilo.github.io/ds-2027-students/companion/U02/
 
 ## Homework

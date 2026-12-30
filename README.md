@@ -19,6 +19,6 @@ Get a new copy (`git pull`) when something is added here. In a chat in the brows
 
 | Unit | Study guide | Home study page |
 |---|---|---|
-| 2. Getting started | — | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/U02/) |
+| 2. Getting started | [U02 study guide](sessions/U02-study-guide.pdf) | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/U02/) |
 
 <!-- class-kit:end -->
