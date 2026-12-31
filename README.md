@@ -38,10 +38,14 @@ You can say at any time: **easier**, **harder**, **quiz me**, **interview me**, 
 <!-- class-kit:start -->
 <!-- Written by Class Kit at each update: edit outside these two marks. -->
 
+## Syllabus
+
+- [Syllabus](syllabus.pdf)
+
 ## Units
 
-| Unit | Study guide | Home study page |
-|---|---|---|
-| 2. Introduction | [U02 study guide](sessions/U02-study-guide.pdf) | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/U02/) |
+| Unit | Home Session Companion | Home sessions | Bring to class |
+|---|---|---|---|
+| [2. Introduction](unit2/README.md) | [Open](https://shiraradshilo.github.io/ds-2027-students/unit2/companion/) | [U02 study guide](unit2/home-sessions/U02-study-guide.pdf) | [U02 bring to class](unit2/bring-to-class/U02-bring-to-class.pdf) |
 
 <!-- class-kit:end -->
