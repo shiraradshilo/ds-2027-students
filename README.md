@@ -2,6 +2,9 @@
 
 The course's materials for students.
 
+<!-- class-kit:start -->
+<!-- Written by Class Kit at each update: edit outside these two marks. -->
+
 ## Start here: your AI Mentor for the whole semester
 
 The **Big-O AI Mentor** helps you find the answer yourself: it gives hints first, and it does not solve written homework. It can be wrong, so check what it tells you.
@@ -24,19 +27,12 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 - **Keep one folder for the whole semester**, and open every chat from it. Then all your chats for the course stay together.
 - **Get the newest files first.** Write: *"Pull the latest version of the course repository."*
 - **Start a new chat for each unit**, or for each study session. Very long chats get slower, and the mentor can lose earlier details.
-- **Say where you are.** A new chat may not know what you said in an old one. For example: *"I am in Unit 2, Session 3. I did not understand the worst case of insertion sort."*
+- **Say where you are.** A new chat may not know what you said in an old one: name the unit, the session, and what you did not understand.
 - **Keep your own notes in another folder**, so that they do not get in the way when you update this one.
-
-### Other ways to use it
-
-- **Cursor or Copilot:** open the same folder. They read the mentor's rules too.
-- **No Git:** choose **Code → Download ZIP** at the top of this page, and open the folder in your tool. When new files are added, download it again.
-- **A chat in the browser** (ChatGPT, Claude or Gemini): attach [AGENTS.md](AGENTS.md) and the file you are working on, and ask it to follow the rules in AGENTS.md.
 
 You can say at any time: **easier**, **harder**, **quiz me**, **interview me**, **just tell me**.
 
-<!-- class-kit:start -->
-<!-- Written by Class Kit at each update: edit outside these two marks. -->
+**In a chat in the browser** (ChatGPT, Gemini, Claude), make a project for the course there, add [the mentor's rules](agents/mentor.md) and the unit's files to it, and ask it to follow the rules in agents/mentor.md.
 
 ## Syllabus
 
