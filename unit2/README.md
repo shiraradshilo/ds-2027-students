@@ -5,7 +5,7 @@
 
 ## Home Session Companion
 
-- [Home Session Companion](https://shiraradshilo.github.io/ds-2027-students/unit2/companion/)
+- [Home Session Companion](https://shiraradshilo.github.io/ds-2027-students/companion/unit2/)
 
 ## Home sessions
 

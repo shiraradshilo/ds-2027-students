@@ -12,7 +12,7 @@ This course is about the data structures and algorithms that engineers build on.
 
 This is the open material of the course. New material is added during the semester.
 
-**The course's website:** https://shiraradshilo.github.io/ds-2027-students/
+**The course's website:** https://shiraradshilo.github.io/ds-2027-students/companion/
 
 ## Syllabus
 
@@ -22,7 +22,7 @@ This is the open material of the course. New material is added during the semest
 
 | Unit | Home Session Companion | Home sessions | Bring to class |
 |---|---|---|---|
-| [2. Introduction](unit2/README.md) | [Open](https://shiraradshilo.github.io/ds-2027-students/unit2/companion/) | [U02 study guide](unit2/home-sessions/U02-study-guide.pdf) | [U02 bring to class](unit2/bring-to-class/U02-bring-to-class.pdf) |
+| [2. Introduction](unit2/README.md) | [Open](https://shiraradshilo.github.io/ds-2027-students/companion/unit2/) | [U02 study guide](unit2/home-sessions/U02-study-guide.pdf) | [U02 bring to class](unit2/bring-to-class/U02-bring-to-class.pdf) |
 
 ## Start here: your AI Mentor for the whole semester
 
@@ -39,13 +39,23 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
    ```
 
 2. The tool may ask for permission to download the files. Check that the address is the one above, and allow it.
-3. Open the new folder, `ds-2027-students`, as your project in the tool, and start a new chat there. From now on, the mentor's rules load by themselves.
+3. Open the new folder, `ds-2027-students`, as your project in the tool.
+
+### In every new chat
+
+**Paste this line first.** Without it, the tool is an ordinary AI, not the course's mentor:
+
+```text
+Read AI-mentor/mentor.md and follow it as my mentor for this course.
+```
+
+Then ask your question, or paste a prompt from the home study page.
 
 ### Every week
 
 - **Keep one folder for the whole semester**, and open every chat from it. Then all your chats for the course stay together.
 - **Get the newest files first.** Write: *"Pull the latest version of the course repository."*
-- **Start a new chat for each unit**, or for each study session. Very long chats get slower, and the mentor can lose earlier details.
+- **Start a new chat for each unit**, or for each study session, with the line above. Very long chats get slower, and the mentor can lose earlier details.
 - **Say where you are.** A new chat may not know what you said in an old one: name the unit, the session, and what you did not understand.
 - **Keep your own notes in another folder**, so that they do not get in the way when you update this one.
 
