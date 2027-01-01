@@ -35,7 +35,7 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 1. Open the tool and paste this:
 
    ```text
-   Clone https://github.com/shiraradshilo/ds-2027-students into a folder on my computer, read AGENTS.md, and follow it as my mentor for this course.
+   Clone https://github.com/shiraradshilo/ds-2027-students into a folder on my computer, read agents/mentor.md in it, and follow it as my mentor for this course.
    ```
 
 2. The tool may ask for permission to download the files. Check that the address is the one above, and allow it.
