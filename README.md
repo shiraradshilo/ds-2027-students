@@ -35,7 +35,7 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 1. Open the tool and paste this:
 
    ```text
-   Clone https://github.com/shiraradshilo/ds-2027-students into a folder on my computer, read agents/mentor.md in it, and follow it as my mentor for this course.
+   Clone https://github.com/shiraradshilo/ds-2027-students into a folder on my computer, read AI-mentor/mentor.md in it, and follow it as my mentor for this course.
    ```
 
 2. The tool may ask for permission to download the files. Check that the address is the one above, and allow it.
@@ -51,7 +51,7 @@ You need [Git](https://git-scm.com/downloads) on your computer, and one of these
 
 You can say at any time: **easier**, **harder**, **quiz me**, **interview me**, **just tell me**.
 
-**In a chat in the browser** (ChatGPT, Gemini, Claude), make a project for the course there, add [the mentor's rules](agents/mentor.md) and the unit's files to it, and ask it to follow the rules in agents/mentor.md.
+**In a chat in the browser** (ChatGPT, Gemini, Claude), make a project for the course there, add [the mentor's rules](AI-mentor/mentor.md) and the unit's files to it, and ask it to follow the rules in AI-mentor/mentor.md.
 
 ## How each week works
 

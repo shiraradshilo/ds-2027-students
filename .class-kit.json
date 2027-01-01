@@ -1,10 +1,9 @@
 {
  "note": "Written by Class Kit: the files it put here. It changes no other file. Do not edit.",
  "files": {
-  ".gemini/settings.json": "2eb9cc4262291a1a8f7cbd0f5f3d1512ebc5aaf1ad4b811940f1df7954fc6fba",
-  "AGENTS.md": "6bfe774d77b67ae7b29d33b55f52d4cd250359ae78d3d6859586d6893fe4b098",
+  "AGENTS.md": "321da235b1b07b809d6aebb7bb0fd9401cbdecb538a130791376de5db5460b80",
+  "AI-mentor/mentor.md": "4473fc594eb07770d29f84b2c519bce3b00617a736320acd7372b729113307ec",
   "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-  "agents/mentor.md": "4473fc594eb07770d29f84b2c519bce3b00617a736320acd7372b729113307ec",
   "syllabus.pdf": "3f681d167ed4f1b8088801cc69e7689c11dd8bfc921cb7ae652a66e0eb5e5dc0",
   "unit2/bring-to-class/U02-bring-to-class.pdf": "151ac5074b25bea543993d0f316646afa2d277544aa69e86ca6bc95ee03a6936",
   "unit2/companion/be-merge.html": "8b7cfb6b6d7737a1a4673c25932558001fe03af69703a9f51af865558b8768ea",
