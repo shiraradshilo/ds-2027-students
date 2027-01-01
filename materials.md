@@ -4,6 +4,8 @@ Everything published for students. The AI Mentor reads this list to find the fil
 
 Repository: https://github.com/shiraradshilo/ds-2027-students
 
+Website: https://shiraradshilo.github.io/ds-2027-students/
+
 Syllabus: `syllabus.pdf` — https://shiraradshilo.github.io/ds-2027-students/syllabus.pdf
 
 ## Unit 2: Introduction
